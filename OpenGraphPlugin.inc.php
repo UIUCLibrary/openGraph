@@ -14,6 +14,7 @@
  */
 
 use PKP\plugins\GenericPlugin;
+use PKP\plugins\Hook;
 
 class OpenGraphPlugin extends GenericPlugin {
 	/**
@@ -22,9 +23,9 @@ class OpenGraphPlugin extends GenericPlugin {
 	function register($category, $path, $mainContextId = null) {
 		if (parent::register($category, $path, $mainContextId)) {
 			if ($this->getEnabled($mainContextId)) {
-				HookRegistry::register('ArticleHandler::view', array(&$this, 'submissionView'));
-				HookRegistry::register('PreprintHandler::view', array(&$this, 'submissionView'));
-				 HookRegistry::register('CatalogBookHandler::book',array(&$this, 'submissionView'));
+				Hook::add('ArticleHandler::view', array(&$this, 'submissionView'));
+				Hook::add('PreprintHandler::view', array(&$this, 'submissionView'));
+				 Hook::add('CatalogBookHandler::book',array(&$this, 'submissionView'));
 			}
 			return true;
 		}
