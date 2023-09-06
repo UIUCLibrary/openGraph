@@ -13,7 +13,7 @@
  * @brief Inject Open Graph meta tags into submission views to facilitate indexing.
  */
 
-import('lib.pkp.classes.plugins.GenericPlugin');
+use PKP\plugins\GenericPlugin;
 
 class OpenGraphPlugin extends GenericPlugin {
 	/**
@@ -88,12 +88,12 @@ class OpenGraphPlugin extends GenericPlugin {
 		}
 		$templateMgr->addHeader('openGraphImage', '<meta name="og:image" content="' . htmlspecialchars($openGraphImage) . '"/>');
 
-		if ($datePublished = $submission->getDatePublished()) { 
+		if ($datePublished = $submission->getDatePublished()) {
 			$openGraphDateName = $applicationName == "omp" ? "book:release_date" : "article:published_time";
 			$templateMgr->addHeader('openGraphDate', '<meta name="' . $openGraphDateName . '" content="' . strftime('%Y-%m-%d', strtotime($datePublished)) . '"/>');
 		}
 
-		if ($applicationName == "omp") { 
+		if ($applicationName == "omp") {
 			$publicationFormats = $submission->getCurrentPublication()->getData('publicationFormats');
 			foreach ($publicationFormats as $publicationFormat) {
 				$identificationCodes = $publicationFormat->getIdentificationCodes();
